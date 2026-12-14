@@ -12,6 +12,7 @@ dependencies = []
 
 [project.scripts]
 mutado = "mutado.__main__:main"
+mutado-compare = "mutado.experiment:main"
 
 [tool.setuptools]
 packages = ["mutado"]
