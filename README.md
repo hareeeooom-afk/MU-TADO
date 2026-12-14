@@ -7,13 +7,15 @@ How quickly can a fleet of moving drones clear a queue of sensor requests while 
 Use Python 3.10 or newer from the repository root. Everything runs on the standard library.
 
 ```bash
+git clone https://github.com/hareeeooom-afk/MU-TADO.git
+cd MU-TADO
 python -m mutado
 python -m mutado --live --logs --ticks 10 --nodes 12 --tasks 24 --drones 3
 python -m mutado --seed 42 --csv run.csv
 python -m unittest -v
 ```
 
-The first command prints a summary. Use a UTF-8 terminal for the live map. It shows drones, stations and sensors, with detailed readings for a subset of devices. CSV export requires a new filename. Run `python -m mutado --help` for all options.
+Running `python -m mutado` prints a summary. For a standalone command, run `python -m pip install .` inside a virtual environment and use `mutado --help`. Use a UTF-8 terminal for the live map. It shows drones, stations and sensors, with detailed readings for a subset of devices. CSV export requires a new filename. Run `python -m mutado --help` for all options.
 
 ## Baseline experiment
 
