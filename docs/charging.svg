@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 275" width="960" height="275" font-family="DejaVu Sans, sans-serif"><rect width="960" height="275" rx="16" fill="#10263b"/>
+<text x="30" y="38" font-size="23" font-weight="700" fill="#ffffff">Wireless charging and service capacity</text>
+<text x="30" y="67" font-size="16" font-weight="400" fill="#afc9df">Weighted dispatch   /   10 paired seeds   /   300 ticks per run</text>
+<text x="30" y="114" font-size="19" font-weight="700" fill="#ffffff">Sensors online</text>
+<text x="30" y="160" font-size="16" font-weight="400" fill="#54dfc5">On</text>
+<rect x="78" y="148" width="285" height="14" rx="5" fill="#29465e"/>
+<rect x="78" y="148" width="257.07" height="14" rx="5" fill="#54dfc5"/>
+<text x="378" y="161" font-size="18" font-weight="700" fill="#54dfc5">90.2</text>
+<text x="30" y="207" font-size="16" font-weight="400" fill="#ffbe7b">Off</text>
+<rect x="78" y="195" width="285" height="14" rx="5" fill="#29465e"/>
+<rect x="78" y="195" width="165.3" height="14" rx="5" fill="#ffbe7b"/>
+<text x="378" y="208" font-size="18" font-weight="700" fill="#ffbe7b">58.0</text>
+<text x="78" y="247" font-size="14" font-weight="400" fill="#afc9df">0 to 100</text>
+<text x="495" y="114" font-size="19" font-weight="700" fill="#ffffff">Jobs completed on time</text>
+<text x="495" y="160" font-size="16" font-weight="400" fill="#54dfc5">On</text>
+<rect x="543" y="148" width="285" height="14" rx="5" fill="#29465e"/>
+<rect x="543" y="148" width="129.46125" height="14" rx="5" fill="#54dfc5"/>
+<text x="843" y="161" font-size="18" font-weight="700" fill="#54dfc5">363.4</text>
+<text x="495" y="207" font-size="16" font-weight="400" fill="#ffbe7b">Off</text>
+<rect x="543" y="195" width="285" height="14" rx="5" fill="#29465e"/>
+<rect x="543" y="195" width="145.27875" height="14" rx="5" fill="#ffbe7b"/>
+<text x="843" y="208" font-size="18" font-weight="700" fill="#ffbe7b">407.8</text>
+<text x="543" y="247" font-size="14" font-weight="400" fill="#afc9df">0 to 800</text>
+</svg>
