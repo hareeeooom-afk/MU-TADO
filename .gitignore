@@ -3,3 +3,9 @@ __pycache__/
 .venv/
 .ruff_cache/
 /results/
+build/
+dist/
+*.egg-info/
+.env
+.env.*
+/*.csv

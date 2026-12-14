@@ -1,0 +1,4 @@
+* text=auto
+*.py text eol=lf
+archive/** -text !eol
+docs/*.csv -text
