@@ -2,7 +2,11 @@
 
 How quickly can a fleet of moving drones clear a queue of sensor requests while managing limited battery power? This Python capstone simulates task assignment, data transfer, ground charging and wireless power delivery in discrete time.
 
-## Run an experiment
+## Compare scheduling policies
+
+Run `python -m mutado.experiment --wpt both` to compare weighted, nearest and random dispatch with and without wireless charging. [See the model and 60 trial results](docs/experiments.md).
+
+## Run the original benchmark
 
 Use Python 3.10 or newer from the repository root. Everything runs on the standard library.
 
