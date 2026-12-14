@@ -1,24 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 275" width="960" height="275" font-family="DejaVu Sans, sans-serif"><rect width="960" height="275" rx="16" fill="#10263b"/>
-<text x="30" y="38" font-size="23" font-weight="700" fill="#ffffff">Wireless charging and service capacity</text>
-<text x="30" y="67" font-size="16" font-weight="400" fill="#afc9df">Weighted dispatch   /   10 paired seeds   /   300 ticks per run</text>
-<text x="30" y="114" font-size="19" font-weight="700" fill="#ffffff">Sensors online</text>
-<text x="30" y="160" font-size="16" font-weight="400" fill="#54dfc5">On</text>
-<rect x="78" y="148" width="285" height="14" rx="5" fill="#29465e"/>
-<rect x="78" y="148" width="257.07" height="14" rx="5" fill="#54dfc5"/>
-<text x="378" y="161" font-size="18" font-weight="700" fill="#54dfc5">90.2</text>
-<text x="30" y="207" font-size="16" font-weight="400" fill="#ffbe7b">Off</text>
-<rect x="78" y="195" width="285" height="14" rx="5" fill="#29465e"/>
-<rect x="78" y="195" width="165.3" height="14" rx="5" fill="#ffbe7b"/>
-<text x="378" y="208" font-size="18" font-weight="700" fill="#ffbe7b">58.0</text>
-<text x="78" y="247" font-size="14" font-weight="400" fill="#afc9df">0 to 100</text>
-<text x="495" y="114" font-size="19" font-weight="700" fill="#ffffff">Jobs completed on time</text>
-<text x="495" y="160" font-size="16" font-weight="400" fill="#54dfc5">On</text>
-<rect x="543" y="148" width="285" height="14" rx="5" fill="#29465e"/>
-<rect x="543" y="148" width="129.46125" height="14" rx="5" fill="#54dfc5"/>
-<text x="843" y="161" font-size="18" font-weight="700" fill="#54dfc5">363.4</text>
-<text x="495" y="207" font-size="16" font-weight="400" fill="#ffbe7b">Off</text>
-<rect x="543" y="195" width="285" height="14" rx="5" fill="#29465e"/>
-<rect x="543" y="195" width="145.27875" height="14" rx="5" fill="#ffbe7b"/>
-<text x="843" y="208" font-size="18" font-weight="700" fill="#ffbe7b">407.8</text>
-<text x="543" y="247" font-size="14" font-weight="400" fill="#afc9df">0 to 800</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 464" width="1080" height="464" font-family="Arial, Liberation Sans, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Wireless power transfer under weighted dispatch</title>
+<desc id="desc">Each row pairs the same seed with wireless charging off and on. All ten seeds show an increase in sensors online and a decrease in jobs completed on time with charging.</desc>
+<rect width="1080" height="464" fill="#0a192a" rx="16"/>
+<text x="34" y="46" font-size="24" font-weight="bold" fill="#f1f8fc">Weighted dispatch</text>
+<g font-size="19" fill="#e0edf8">
+<circle cx="628" cy="39" r="6" stroke="#ffc274" stroke-width="3" fill="none"/><text x="645" y="46">Wireless power off</text>
+<circle cx="856" cy="39" r="7" fill="#69e8d2"/><text x="873" y="46">Wireless power on</text>
+</g>
+<path d="M34 70H1046" stroke="#37516a"/>
+<g font-size="17" fill="#b2ccde" text-anchor="middle">
+<text x="56" y="114">Seed</text>
+<text x="56" y="149">42</text>
+<text x="56" y="175">43</text>
+<text x="56" y="201">44</text>
+<text x="56" y="227">45</text>
+<text x="56" y="253">46</text>
+<text x="56" y="279">47</text>
+<text x="56" y="305">48</text>
+<text x="56" y="331">49</text>
+<text x="56" y="357">50</text>
+<text x="56" y="383">51</text>
+</g>
+<text x="117" y="114" fill="#f5f9ff" font-size="23" font-weight="bold">Sensors online</text>
+<path d="M117.0 130v263" stroke="#253c50"/><text x="117.0" y="420" text-anchor="middle" fill="#b2ccde" font-size="17">40</text>
+<path d="M185.0 130v263" stroke="#253c50"/><text x="185.0" y="420" text-anchor="middle" fill="#b2ccde" font-size="17">50</text>
+<path d="M253.0 130v263" stroke="#253c50"/><text x="253.0" y="420" text-anchor="middle" fill="#b2ccde" font-size="17">60</text>
+<path d="M321.0 130v263" stroke="#253c50"/><text x="321.0" y="420" text-anchor="middle" fill="#b2ccde" font-size="17">70</text>
+<path d="M389.0 130v263" stroke="#253c50"/><text x="389.0" y="420" text-anchor="middle" fill="#b2ccde" font-size="17">80</text>
+<path d="M457.0 130v263" stroke="#253c50"/><text x="457.0" y="420" text-anchor="middle" fill="#b2ccde" font-size="17">90</text>
+<path d="M525.0 130v263" stroke="#253c50"/><text x="525.0" y="420" text-anchor="middle" fill="#b2ccde" font-size="17">100</text>
+<g transform="translate(0 143)"><title>Seed 42 • off 54, on 89</title><path d="M212.2 0H450.2" stroke="#7292a9" stroke-width="2.5"/><circle cx="212.2" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="450.2" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 169)"><title>Seed 43 • off 56, on 88</title><path d="M225.8 0H443.4" stroke="#7292a9" stroke-width="2.5"/><circle cx="225.8" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="443.4" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 195)"><title>Seed 44 • off 48, on 87</title><path d="M171.4 0H436.6" stroke="#7292a9" stroke-width="2.5"/><circle cx="171.4" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="436.6" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 221)"><title>Seed 45 • off 60, on 89</title><path d="M253.0 0H450.2" stroke="#7292a9" stroke-width="2.5"/><circle cx="253.0" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="450.2" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 247)"><title>Seed 46 • off 55, on 94</title><path d="M219.0 0H484.2" stroke="#7292a9" stroke-width="2.5"/><circle cx="219.0" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="484.2" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 273)"><title>Seed 47 • off 59, on 91</title><path d="M246.2 0H463.8" stroke="#7292a9" stroke-width="2.5"/><circle cx="246.2" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="463.8" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 299)"><title>Seed 48 • off 63, on 94</title><path d="M273.4 0H484.2" stroke="#7292a9" stroke-width="2.5"/><circle cx="273.4" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="484.2" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 325)"><title>Seed 49 • off 57, on 89</title><path d="M232.6 0H450.2" stroke="#7292a9" stroke-width="2.5"/><circle cx="232.6" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="450.2" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 351)"><title>Seed 50 • off 63, on 90</title><path d="M273.4 0H457.0" stroke="#7292a9" stroke-width="2.5"/><circle cx="273.4" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="457.0" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 377)"><title>Seed 51 • off 65, on 91</title><path d="M287.0 0H463.8" stroke="#7292a9" stroke-width="2.5"/><circle cx="287.0" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="463.8" r="7" fill="#69e8d2"/></g>
+<text x="525" y="114" text-anchor="end" fill="#69e8d2" font-weight="bold" font-size="23">+32.2</text>
+<text x="622" y="114" fill="#f5f9ff" font-size="23" font-weight="bold">Jobs completed on time</text>
+<path d="M622.0 130v263" stroke="#253c50"/><text x="622.0" y="420" text-anchor="middle" fill="#b2ccde" font-size="17">300</text>
+<path d="M690.0 130v263" stroke="#253c50"/><text x="690.0" y="420" text-anchor="middle" fill="#b2ccde" font-size="17">330</text>
+<path d="M758.0 130v263" stroke="#253c50"/><text x="758.0" y="420" text-anchor="middle" fill="#b2ccde" font-size="17">360</text>
+<path d="M826.0 130v263" stroke="#253c50"/><text x="826.0" y="420" text-anchor="middle" fill="#b2ccde" font-size="17">390</text>
+<path d="M894.0 130v263" stroke="#253c50"/><text x="894.0" y="420" text-anchor="middle" fill="#b2ccde" font-size="17">420</text>
+<path d="M962.0 130v263" stroke="#253c50"/><text x="962.0" y="420" text-anchor="middle" fill="#b2ccde" font-size="17">450</text>
+<path d="M1030.0 130v263" stroke="#253c50"/><text x="1030.0" y="420" text-anchor="middle" fill="#b2ccde" font-size="17">480</text>
+<g transform="translate(0 143)"><title>Seed 42 • off 383, on 357</title><path d="M810.13 0H751.2" stroke="#7292a9" stroke-width="2.5"/><circle cx="810.13" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="751.2" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 169)"><title>Seed 43 • off 428, on 385</title><path d="M912.13 0H814.67" stroke="#7292a9" stroke-width="2.5"/><circle cx="912.13" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="814.67" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 195)"><title>Seed 44 • off 397, on 356</title><path d="M841.87 0H748.93" stroke="#7292a9" stroke-width="2.5"/><circle cx="841.87" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="748.93" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 221)"><title>Seed 45 • off 465, on 388</title><path d="M996.0 0H821.47" stroke="#7292a9" stroke-width="2.5"/><circle cx="996.0" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="821.47" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 247)"><title>Seed 46 • off 409, on 368</title><path d="M869.07 0H776.13" stroke="#7292a9" stroke-width="2.5"/><circle cx="869.07" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="776.13" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 273)"><title>Seed 47 • off 414, on 350</title><path d="M880.4 0H735.33" stroke="#7292a9" stroke-width="2.5"/><circle cx="880.4" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="735.33" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 299)"><title>Seed 48 • off 413, on 381</title><path d="M878.13 0H805.6" stroke="#7292a9" stroke-width="2.5"/><circle cx="878.13" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="805.6" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 325)"><title>Seed 49 • off 373, on 359</title><path d="M787.47 0H755.73" stroke="#7292a9" stroke-width="2.5"/><circle cx="787.47" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="755.73" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 351)"><title>Seed 50 • off 391, on 329</title><path d="M828.27 0H687.73" stroke="#7292a9" stroke-width="2.5"/><circle cx="828.27" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="687.73" r="7" fill="#69e8d2"/></g>
+<g transform="translate(0 377)"><title>Seed 51 • off 405, on 361</title><path d="M860.0 0H760.27" stroke="#7292a9" stroke-width="2.5"/><circle cx="860.0" r="6" stroke="#ffc274" stroke-width="3" fill="#0a192a"/><circle cx="760.27" r="7" fill="#69e8d2"/></g>
+<text x="1030" y="114" text-anchor="end" fill="#69e8d2" font-weight="bold" font-size="23">−44.4</text>
 </svg>

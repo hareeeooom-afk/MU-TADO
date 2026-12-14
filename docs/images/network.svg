@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="title desc">
+<title id="title">MU-TADO • Multi-UAV simulation</title>
+<desc id="desc">Three drones over a field of IoT sensors. Dashed blue lines represent task transfers and amber beams represent wireless charging. A station on the right replenishes drones.</desc>
+<defs>
+  <linearGradient id="sky" x2="1" y2=".38"><stop stop-color="#091728"/><stop offset="1" stop-color="#0c2132"/></linearGradient>
+  <radialGradient id="aura"><stop stop-color="#146e83" stop-opacity=".48"/><stop offset="1" stop-color="#116175" stop-opacity="0"/></radialGradient>
+  <linearGradient id="power" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb456" stop-opacity=".05"/><stop offset="1" stop-color="#ffb456" stop-opacity=".4"/></linearGradient>
+  <linearGradient id="wing" x1="0" x2=".3" y2="1"><stop stop-color="#f0fffe"/><stop offset="1" stop-color="#89f5e3"/></linearGradient>
+  <g id="drone" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-17 -1 L-23 13 H-30 M17 -1 L23 13 H30" stroke="#9acad5" fill="none" stroke-width="3"/>
+    <path d="M-39 -13 L34 7 M39 -13 L-34 7" stroke="#041526" stroke-width="10"/>
+    <path d="M-39 -15 L34 5 M39 -15 L-34 5" stroke="#73c9cd" stroke-width="5"/>
+    <path d="M-22 -6 L0 -13 L22 -6 L18 3 L0 11 L-18 3Z" fill="#1d7184" stroke="#092135" stroke-width="1.5"/>
+    <path d="M-23 -7 L-5 -14 L7 -13 L23 -7 L9 0 L-9 0Z" fill="url(#wing)"/>
+    <rect x="-6" y="4" width="12" height="7" rx="3" fill="#fcbb66"/>
+    <g stroke="#96eada" stroke-width="3"><path d="M-39 -14v-6 M39 -14v-6 M-34 6v-7 M34 6v-7"/></g>
+    <g fill="#5ee8dd" fill-opacity=".27" stroke="#b4f8f7" stroke-width="1.4">
+      <ellipse cx="-39" cy="-21" rx="20" ry="5"/><ellipse cx="39" cy="-21" rx="20" ry="5"/>
+      <ellipse cx="-34" cy="-1" rx="20" ry="5"/><ellipse cx="34" cy="-1" rx="20" ry="5"/>
+    </g>
+    <path d="M-48 -21h18 M30 -21h18 M-43 -1h18 M25 -1h18" stroke="#ecfffe" stroke-width="2.5"/>
+  </g>
+  <g id="node"><ellipse rx="8" ry="4" fill="#0c243a" stroke="#648ca7" stroke-width="1.4"/><path d="M0 0v-8" stroke="#83b0cb" stroke-width="2"/><circle cy="-8" r="3.5" fill="#b9dbeb"/></g>
+  <g id="station"><path d="M-30 0 L0 -13 L30 0 V7 L0 20 L-30 7Z" fill="#18656e" stroke="#58cbbb"/><path d="M-30 0 L0 -13 L30 0 L0 13Z" fill="#0e394c" stroke="#67e4d7" stroke-width="1.5"/><rect x="-11" y="-26" width="22" height="30" rx="4" fill="#1c6c70" stroke="#65f2ca" stroke-width="2"/><path d="M3 -23L-6 -9H0L-3 1L7 -14H1Z" fill="#89ffcf"/></g>
+  <clipPath id="edge"><rect width="1200" height="360" rx="21"/></clipPath>
+</defs>
+<g clip-path="url(#edge)">
+<rect width="1200" height="360" fill="url(#sky)"/><ellipse cx="850" cy="187" rx="494" ry="296" fill="url(#aura)"/>
+<g stroke="#42708c" stroke-width="1" opacity=".28">
+<path d="M-144 164.5l850 -323"/>
+<path d="M-144 297.5l850 323"/>
+<path d="M-94 183.5l850 -323"/>
+<path d="M-94 278.5l850 323"/>
+<path d="M-44 202.5l850 -323"/>
+<path d="M-44 259.5l850 323"/>
+<path d="M6 221.5l850 -323"/>
+<path d="M6 240.5l850 323"/>
+<path d="M56 240.5l850 -323"/>
+<path d="M56 221.5l850 323"/>
+<path d="M106 259.5l850 -323"/>
+<path d="M106 202.5l850 323"/>
+<path d="M156 278.5l850 -323"/>
+<path d="M156 183.5l850 323"/>
+<path d="M206 297.5l850 -323"/>
+<path d="M206 164.5l850 323"/>
+<path d="M256 316.5l850 -323"/>
+<path d="M256 145.5l850 323"/>
+<path d="M306 335.5l850 -323"/>
+<path d="M306 126.5l850 323"/>
+<path d="M356 354.5l850 -323"/>
+<path d="M356 107.5l850 323"/>
+<path d="M406 373.5l850 -323"/>
+<path d="M406 88.5l850 323"/>
+<path d="M456 392.5l850 -323"/>
+<path d="M456 69.5l850 323"/>
+<path d="M506 411.5l850 -323"/>
+<path d="M506 50.5l850 323"/>
+<path d="M556 430.5l850 -323"/>
+<path d="M556 31.5l850 323"/>
+<path d="M606 449.5l850 -323"/>
+<path d="M606 12.5l850 323"/>
+<path d="M656 468.5l850 -323"/>
+<path d="M656 -6.5l850 323"/>
+<path d="M706 487.5l850 -323"/>
+<path d="M706 -25.5l850 323"/>
+<path d="M756 506.5l850 -323"/>
+<path d="M756 -44.5l850 323"/>
+<path d="M806 525.5l850 -323"/>
+<path d="M806 -63.5l850 323"/>
+<path d="M856 544.5l850 -323"/>
+<path d="M856 -82.5l850 323"/>
+<path d="M906 563.5l850 -323"/>
+<path d="M906 -101.5l850 323"/>
+<path d="M956 582.5l850 -323"/>
+<path d="M956 -120.5l850 323"/>
+<path d="M1006 601.5l850 -323"/>
+<path d="M1006 -139.5l850 323"/>
+<path d="M1056 620.5l850 -323"/>
+<path d="M1056 -158.5l850 323"/>
+</g>
+<path d="M460 231L880 71L1300 231L880 391Z" fill="#203e51" fill-opacity=".35" stroke="#4a8197" stroke-width="1.5"/>
+<path d="M460 231v10l420 160M880 71" fill="none" stroke="#315c74"/>
+<g fill="#4b91a4">
+<circle cx="531" cy="136" r="1.7"/>
+<circle cx="581" cy="117" r="1.7"/>
+<circle cx="631" cy="98" r="1.7"/>
+<circle cx="681" cy="79" r="1.7"/>
+<circle cx="531" cy="174" r="1.7"/>
+<circle cx="581" cy="155" r="1.7"/>
+<circle cx="631" cy="136" r="1.7"/>
+<circle cx="681" cy="117" r="1.7"/>
+<circle cx="731" cy="98" r="1.7"/>
+<circle cx="781" cy="79" r="1.7"/>
+<circle cx="531" cy="212" r="1.7"/>
+<circle cx="581" cy="193" r="1.7"/>
+<circle cx="631" cy="174" r="1.7"/>
+<circle cx="681" cy="155" r="1.7"/>
+<circle cx="731" cy="136" r="1.7"/>
+<circle cx="781" cy="117" r="1.7"/>
+<circle cx="831" cy="98" r="1.7"/>
+<circle cx="881" cy="79" r="1.7"/>
+<circle cx="531" cy="250" r="1.7"/>
+<circle cx="581" cy="231" r="1.7"/>
+<circle cx="631" cy="212" r="1.7"/>
+<circle cx="681" cy="193" r="1.7"/>
+<circle cx="731" cy="174" r="1.7"/>
+<circle cx="781" cy="155" r="1.7"/>
+<circle cx="831" cy="136" r="1.7"/>
+<circle cx="881" cy="117" r="1.7"/>
+<circle cx="931" cy="98" r="1.7"/>
+<circle cx="981" cy="79" r="1.7"/>
+<circle cx="531" cy="288" r="1.7"/>
+<circle cx="581" cy="269" r="1.7"/>
+<circle cx="631" cy="250" r="1.7"/>
+<circle cx="681" cy="231" r="1.7"/>
+<circle cx="731" cy="212" r="1.7"/>
+<circle cx="781" cy="193" r="1.7"/>
+<circle cx="831" cy="174" r="1.7"/>
+<circle cx="881" cy="155" r="1.7"/>
+<circle cx="931" cy="136" r="1.7"/>
+<circle cx="981" cy="117" r="1.7"/>
+<circle cx="1031" cy="98" r="1.7"/>
+<circle cx="1081" cy="79" r="1.7"/>
+<circle cx="531" cy="326" r="1.7"/>
+<circle cx="581" cy="307" r="1.7"/>
+<circle cx="631" cy="288" r="1.7"/>
+<circle cx="681" cy="269" r="1.7"/>
+<circle cx="731" cy="250" r="1.7"/>
+<circle cx="781" cy="231" r="1.7"/>
+<circle cx="831" cy="212" r="1.7"/>
+<circle cx="881" cy="193" r="1.7"/>
+<circle cx="931" cy="174" r="1.7"/>
+<circle cx="981" cy="155" r="1.7"/>
+<circle cx="1031" cy="136" r="1.7"/>
+<circle cx="1081" cy="117" r="1.7"/>
+<circle cx="1131" cy="98" r="1.7"/>
+<circle cx="581" cy="345" r="1.7"/>
+<circle cx="631" cy="326" r="1.7"/>
+<circle cx="681" cy="307" r="1.7"/>
+<circle cx="731" cy="288" r="1.7"/>
+<circle cx="781" cy="269" r="1.7"/>
+<circle cx="831" cy="250" r="1.7"/>
+<circle cx="881" cy="231" r="1.7"/>
+<circle cx="931" cy="212" r="1.7"/>
+<circle cx="981" cy="193" r="1.7"/>
+<circle cx="1031" cy="174" r="1.7"/>
+<circle cx="1081" cy="155" r="1.7"/>
+<circle cx="1131" cy="136" r="1.7"/>
+<circle cx="1181" cy="117" r="1.7"/>
+<circle cx="681" cy="345" r="1.7"/>
+<circle cx="731" cy="326" r="1.7"/>
+<circle cx="781" cy="307" r="1.7"/>
+<circle cx="831" cy="288" r="1.7"/>
+<circle cx="881" cy="269" r="1.7"/>
+<circle cx="931" cy="250" r="1.7"/>
+<circle cx="981" cy="231" r="1.7"/>
+<circle cx="1031" cy="212" r="1.7"/>
+<circle cx="1081" cy="193" r="1.7"/>
+<circle cx="1131" cy="174" r="1.7"/>
+<circle cx="1181" cy="155" r="1.7"/>
+<circle cx="781" cy="345" r="1.7"/>
+<circle cx="831" cy="326" r="1.7"/>
+<circle cx="881" cy="307" r="1.7"/>
+<circle cx="931" cy="288" r="1.7"/>
+<circle cx="981" cy="269" r="1.7"/>
+<circle cx="1031" cy="250" r="1.7"/>
+<circle cx="1081" cy="231" r="1.7"/>
+<circle cx="1131" cy="212" r="1.7"/>
+<circle cx="1181" cy="193" r="1.7"/>
+<circle cx="881" cy="345" r="1.7"/>
+<circle cx="931" cy="326" r="1.7"/>
+<circle cx="981" cy="307" r="1.7"/>
+<circle cx="1031" cy="288" r="1.7"/>
+<circle cx="1081" cy="269" r="1.7"/>
+<circle cx="1131" cy="250" r="1.7"/>
+<circle cx="1181" cy="231" r="1.7"/>
+<circle cx="981" cy="345" r="1.7"/>
+<circle cx="1031" cy="326" r="1.7"/>
+<circle cx="1081" cy="307" r="1.7"/>
+<circle cx="1131" cy="288" r="1.7"/>
+<circle cx="1181" cy="269" r="1.7"/>
+<circle cx="1081" cy="345" r="1.7"/>
+<circle cx="1131" cy="326" r="1.7"/>
+<circle cx="1181" cy="307" r="1.7"/>
+<circle cx="1181" cy="345" r="1.7"/>
+</g>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(569 233) scale(1)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(633 192) scale(0.84)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(679 220) scale(1)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(706 164) scale(0.84)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(663 293) scale(1)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(772 300) scale(1)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(762 249) scale(1)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(829 148) scale(0.84)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(822 319) scale(1)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(903 209) scale(1)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(912 159) scale(0.84)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(960 180) scale(0.84)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(979 255) scale(1)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(947 332) scale(1)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(1031 288) scale(1)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(1040 198) scale(0.84)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(1128 246) scale(1)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(1140 166) scale(0.84)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(1180 193) scale(0.84)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(863 265) scale(1)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(812 211) scale(1)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(1101 326) scale(1)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#node" transform="translate(887 348) scale(1)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#station" transform="translate(789 175) scale(0.87)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#station" transform="translate(1110 288) scale(1.12)"/>
+<g fill="none" stroke="#8bd2ff" stroke-width="2.5" stroke-dasharray="6 7">
+<path d="M569 225L688 111L860 67L1036 135L1110 265"/>
+<path d="M679 212L688 111M903 201L860 67M812 203L860 67M1128 238L1036 135"/>
+</g>
+<path d="M718 103L733 93L748 95M982 108L997 120L980 120" stroke="#a5dcff" fill="none" stroke-width="2.2"/>
+<path d="M688 111 L677 264 q35 23 70 0Z" fill="url(#power)"/>
+<ellipse cx="712" cy="264" rx="15" ry="5.55" fill="none" stroke="#ffc274" stroke-opacity="0.88" stroke-width="1.8"/>
+<ellipse cx="712" cy="264" rx="28" ry="10.36" fill="none" stroke="#ffc274" stroke-opacity="0.67" stroke-width="1.8"/>
+<ellipse cx="712" cy="264" rx="42" ry="15.54" fill="none" stroke="#ffc274" stroke-opacity="0.45" stroke-width="1.8"/>
+<path d="M712 264v-12" stroke="#ffcf89" stroke-width="3"/><circle cx="712" cy="252" r="5" fill="#ffcc7e"/>
+<path d="M1036 135 L1022 234 q35 23 70 0Z" fill="url(#power)"/>
+<ellipse cx="1057" cy="234" rx="15" ry="5.55" fill="none" stroke="#ffc274" stroke-opacity="0.88" stroke-width="1.8"/>
+<ellipse cx="1057" cy="234" rx="28" ry="10.36" fill="none" stroke="#ffc274" stroke-opacity="0.67" stroke-width="1.8"/>
+<ellipse cx="1057" cy="234" rx="42" ry="15.54" fill="none" stroke="#ffc274" stroke-opacity="0.45" stroke-width="1.8"/>
+<path d="M1057 234v-12" stroke="#ffcf89" stroke-width="3"/><circle cx="1057" cy="222" r="5" fill="#ffcc7e"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#drone" transform="translate(688 111) scale(1.12)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#drone" transform="translate(860 67) scale(0.84)"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#drone" transform="translate(1036 135) scale(1.21)"/>
+<linearGradient id="fade"><stop offset=".26" stop-color="#091728"/><stop offset=".47" stop-color="#091728" stop-opacity="0"/></linearGradient>
+<rect width="1200" height="360" fill="url(#fade)"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="48" y="64" fill="#73e8d4" font-size="17" font-weight="bold" letter-spacing="3">MULTI-UAV SIMULATION</text>
+<text x="42" y="161" fill="#f5faff" font-size="94" font-weight="bold" letter-spacing="-4">MU<tspan fill="#64e7d0">-</tspan>TADO</text>
+<g font-size="29" fill="#d4e7f4"><text x="48" y="216">Task offloading and wireless</text><text x="48" y="253">charging for IoT networks</text></g>
+<path d="M49 305h38" stroke="#8bd2ff" stroke-width="3" stroke-dasharray="6 5"/>
+<ellipse cx="275" cy="305" rx="15" ry="6" fill="none" stroke="#ffc274" stroke-width="2"/><circle cx="275" cy="305" r="3" fill="#ffc274"/>
+<g font-size="19" fill="#d4e7f4"><text x="98" y="311">Data transfer</text><text x="302" y="311">Wireless power</text></g>
+</g></g></svg>

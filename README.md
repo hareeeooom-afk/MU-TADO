@@ -1,122 +1,186 @@
-# MU-TADO
+<h1 align="center">
+  <img src="docs/images/network.svg" width="100%" alt="MU-TADO — Multi-UAV task offloading and wireless charging for IoT networks">
+</h1>
 
-**Multi-UAV task offloading and wireless charging for IoT networks**
+<p align="center">
+  <a href="https://github.com/hareeeooom-afk/MU-TADO/actions/workflows/tests.yml"><img alt="Simulation tests" src="https://github.com/hareeeooom-afk/MU-TADO/actions/workflows/tests.yml/badge.svg?branch=main"></a>
+  <a href="pyproject.toml"><img alt="Python 3.10 or later" src="https://img.shields.io/badge/Python-3.10%2B-27628c"></a>
+</p>
 
-[![Simulation tests](https://github.com/hareeeooom-afk/MU-TADO/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/hareeeooom-afk/MU-TADO/actions/workflows/tests.yml)
-![Python 3.10 or later](https://img.shields.io/badge/Python-3.10%2B-236497)
-![Runtime dependencies](https://img.shields.io/badge/runtime-standard%20library-00766c)
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#follow-one-request">Handover replay</a> ·
+  <a href="#experiment-results">Results</a> ·
+  <a href="#how-it-works">Architecture</a> ·
+  <a href="#guides-and-source">Guides and source</a>
+</p>
 
-How much computing work can a drone fleet finish while keeping battery-powered sensors online? MU-TADO simulates drones that accept sensor data, process requests, share unfinished work and transfer energy back to sensors. Each drone also needs time to recharge.
-
-[Quick start](#quick-start) · [Upgrades](#what-changed) · [Architecture](#how-the-simulation-works) · [Results](#experiment-results) · [System guide PDF](docs/system-guide.pdf) · [Upgrade guide PDF](docs/upgrade-guide.pdf)
-
-![With charging enabled, 90.2 sensors stayed online and 363.4 jobs finished on time on average. With charging disabled, the means were 58.0 and 407.8.](docs/charging.svg)
-
-In the weighted scheduling experiment, wireless charging kept **32.2 more sensors online** on average while **44.4 fewer jobs** finished by their deadlines. These figures describe a simulated workload with 100 sensors, 10 drones and 800 jobs.
+**How much work can a drone fleet finish while keeping sensors online?** In MU-TADO, drones process data for IoT sensors and send power back to keep them online. This Python simulator lets you follow a job between drones and compare how three scheduling policies balance deadlines and sensor survival.
 
 ## Quick start
 
-Use Python 3.10 or later. Run both modes from the repository root without installing any dependencies.
+You need **Python 3.10+** and Git. Both modes use only the Python standard library.
 
 ```bash
 git clone https://github.com/hareeeooom-afk/MU-TADO.git
 cd MU-TADO
 python -m mutado
-python -m mutado.experiment --wpt both
 ```
 
-**Watch a small fleet** in a UTF-8 terminal. The map shows drones, sensors and charging stations. Event logs trace assignments, transfers and recharging.
+With the default seed of 42, ten drones finish all 200 requests by tick 26. The benchmark tracks the sensors through tick 100.
 
-```bash
-python -m mutado --live --logs --drones 3 --nodes 12 --tasks 24 --ticks 10
+```text
+Tick 100 | Online 100/100 | Completed 200/200 (100.0%)
 ```
 
-**Reproduce the published experiments** using fresh output filenames. Both commands refuse to overwrite existing files.
-
-```bash
-python -m mutado --seed 42 --csv baseline.csv
-python -m mutado.experiment --seed 42 --runs 10 --wpt both --csv trials.csv
-```
+| To explore | Run |
+| --- | --- |
+| Watch the fleet in a UTF-8 terminal | `python -m mutado --live --ticks 10` |
+| Trace individual requests | `python -m mutado --logs --ticks 17` |
+| Compare both charging settings | `python -m mutado.experiment --wpt both` |
 
 <details>
-<summary>Installation and command options</summary>
+<summary><strong>Installation, command options and CSV exports</strong></summary>
 
-Inside a virtual environment, run `python -m pip install .` to install `mutado` and `mutado-compare`. Both accept `--help`.
+For installed commands, run `python -m pip install .` inside a virtual environment. Use `mutado --help` for the benchmark and `mutado-compare --help` for experiments. If your system names the Python executable `python3`, use that in the examples.
 
-| Option | Original benchmark | Scheduling experiment |
+| Option | Benchmark | Experiment |
 | --- | --- | --- |
 | `--drones` / `--nodes` | 10 / 100 | 10 / 100 |
 | `--tasks` / `--ticks` | 200 / 100 | 800 / 300 |
 | `--seed` | 42 | First seed, default 42 |
-| `--csv PATH` | One row per tick | One row per trial |
-| `--live` / `--logs` | Map snapshots / event stream | Unavailable |
 | `--runs` | Single run | 3 consecutive seeds by default |
-| `--wpt` | Always enabled | `on` (default), `off` or `both` |
+| `--wpt` | Always on | `on` (default), `off` or `both` |
+| `--live` / `--logs` | Map snapshots / event log | Unavailable |
+| `--csv PATH` | One row per tick | One row per trial |
+
+Try a smaller fleet with `python -m mutado --live --drones 3 --nodes 12 --tasks 24 --ticks 10`.
+
+Choose a fresh filename for each export. Both commands protect existing files. For example, `python -m mutado --csv baseline.csv` reproduces the [100-tick reference data](docs/example.csv).
 
 </details>
 
-## What changed
+## Follow one request
 
-The scheduling upgrade adds a separate experiment mode. The [original v0.1.0 benchmark](https://github.com/hareeeooom-afk/MU-TADO/tree/v0.1.0) remains available through `python -m mutado`.
+At tick 10, a **33 MB request** reaches the front of UAV 2’s queue. One tick later, the drone stops to recharge. Watch the gold cell move to the back of UAV 0’s queue.
 
-| Feature | Original benchmark | Scheduling experiment |
-| --- | --- | --- |
-| Demand | Fixed initial backlog | Jobs arrive throughout the run |
-| Scheduling | Sensor order, six queue slots per drone | Earliest deadline first, then higher priority and lower job ID |
-| Dispatch | Weighted score | Weighted, nearest and seeded random policies |
-| Service | 95 MB per tick | Upload at 10, 20 or 30 MB per tick, then 20 CPU units per tick |
-| Interruptions | Peer handover during charging | Save progress and reassign after charging or upload link loss |
-| Evaluation | Cumulative completions and live sensors | On-time completions, expirations, unfinished jobs, latency and survival |
+<p align="center">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/handover.png">
+  <img src="docs/images/handover.gif" width="100%" alt="Task 5168 enters UAV 2’s queue at tick 6, transfers to UAV 0 at tick 11 and returns to sensor 58 at tick 17.">
+</picture>
+</p>
 
-## How the simulation works
+*Replay from the seed-42 benchmark, sampled at the end of each tick after charging. The CLI displays a text map and event log.* [View tick 11](docs/images/handover.png)
 
-```mermaid
-flowchart LR
-    S[IoT sensors] -->|Requests and data| U[UAV fleet]
-    U -->|Results and wireless power| S
-    U -->|Unfinished work| D[Other available UAVs]
-    G[Five ground stations] -->|Battery recharge| U
-    M[Simulation controller] -->|Dispatch and timing| U
-    M -->|Health updates| S
-```
-
-Each tick advances drone positions, drains sensor batteries, handles ground charging and optionally delivers wireless power. The scheduler then assigns and serves requests.
-
-- **Eligibility.** New work requires an available drone above 30% battery within 8,500 m of the sensor. Drones at or below 25% return to a ground station.
-- **Weighted dispatch.** The score combines battery (35%), data rate (45%) and proximity (20%) with a sensor health bonus. The bonus is equal across candidates for one sensor. In the original mode, every drone also has the same rate.
-- **Deadline accounting.** A job can finish on its deadline tick. Remaining jobs expire at their deadline or count as unfinished if the run ends earlier. Mean latency includes successful jobs only.
-
-[Read the equations and worked examples](docs/system-guide.pdf) · [Explore the scheduling model](docs/experiments.md)
+| Tick | What happens to task 5168 |
+| ---: | --- |
+| **6** | Sensor 58 finds one eligible drone. UAV 2 accepts the request. |
+| **11** | UAV 2 hands the job to UAV 0. Five jobs are already ahead of it. |
+| **17** | UAV 0 finishes the job and returns the result to sensor 58. |
 
 ## Experiment results
 
-Each row averages ten trials with seeds 42–51. The three policies receive matching workloads for each seed. Turning wireless power transfer (WPT) off leaves ground charging available.
+**Can more sensors stay online without sacrificing deadlines?** Across all 30 matched comparisons, turning on wireless power transfer (WPT) kept more sensors online but reduced on-time completions. With weighted dispatch alone, the average change was **32.2 more sensors online** and **44.4 fewer jobs completed on time**.
+
+![Weighted dispatch across seeds 42–51. For each seed, charging kept 26 to 39 additional sensors online and reduced on-time completions by 14 to 77 jobs.](docs/charging.svg)
+
+Each line connects two runs with the same seed. The fleet starts with **10 drones, 100 sensors and 5 ground stations**. It receives 800 jobs over 300 ticks. Ground stations recharge drones in both settings.
+
+### Reproduce all 60 trials
+
+```bash
+python -m mutado.experiment --seed 42 --runs 10 --wpt both --csv trials.csv
+```
+
+The experiment repeats each workload for three dispatch policies and two power settings. The table shows mean counts across seeds 42–51.
+
+| Dispatch policy | On-time jobs with WPT | On-time jobs without WPT |
+| --- | ---: | ---: |
+| Weighted | 363.4 | 407.8 |
+| Nearest | **371.1** | 409.8 |
+| Random | 368.6 | **410.4** |
+
+With WPT on, the nearest-drone policy completed the most jobs in seven of ten seeds and tied for first in another. With WPT off, random selection beat the nearest-drone policy by just 0.6 jobs on average.
+
+<details>
+<summary><strong>Full results, latency and outcome definitions</strong></summary>
 
 | Dispatch | WPT | Completed | Expired | Unfinished | Online sensors |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Weighted | On | 363.4 | 402.4 | 34.2 | 90.2 |
-| Nearest | On | **371.1** | 394.4 | 34.5 | 90.2 |
+| Nearest | On | 371.1 | 394.4 | 34.5 | 90.2 |
 | Random | On | 368.6 | 396.6 | 34.8 | 90.2 |
 | Weighted | Off | 407.8 | 366.2 | 26.0 | 58.0 |
 | Nearest | Off | 409.8 | 364.7 | 25.5 | 58.0 |
-| Random | Off | **410.4** | 363.6 | 26.0 | 58.0 |
+| Random | Off | 410.4 | 363.6 | 26.0 | 58.0 |
 
-Nearest led with WPT on. Random narrowly led with WPT off. These runs do not establish a universal winner. [Inspect all 60 trials](docs/comparison.csv).
+- **Completed** jobs finish by the end of their deadline tick. **Expired** jobs miss it. **Unfinished** jobs still have time left when the simulation stops. The three counts sum to 800 in each trial.
+- **Online sensors** have energy left at the last tick. The wireless charging rule visits sensors in a fixed order independently of job dispatch.
+- **Mean latency** in the CSV counts ticks from arrival through completion, inclusive, for completed jobs only. A blank means no jobs finished.
 
-> **Why does the original benchmark reach 100%?** Seed 42 clears all 200 jobs by tick 26. Each fits in one processing tick and no further jobs arrive. Even the weakest sensor can survive 100 ticks without charging. The upgraded experiment introduces ongoing demand, CPU delays and deadlines. Compare policies within the same mode. [View baseline data](docs/example.csv)
+[Inspect all 60 trials](docs/comparison.csv) · [Read the experiment design](docs/experiments.md)
 
-### Model limits
+</details>
 
-Ticks and battery units are abstract. Drones follow cyclic waypoints and relocate instantly to charging stations. The model assumes free handovers and immediate result delivery. CPU work adds time without a separate energy cost. Field performance would require calibrated mobility, radio and energy measurements.
+> [!IMPORTANT]
+> **Why the benchmark reaches 100%.** Its entire workload arrives at startup. Every job fits in one service tick, and even the weakest sensor can survive 100 ticks without charging. The experiment adds ongoing demand, CPU time and deadlines. Compare policies within the same mode and seed.
 
-## Code and verification
+## How it works
 
-| Path | Purpose |
+```mermaid
+flowchart LR
+    S[IoT sensors] -->|Upload requests| U[UAV fleet]
+    U -->|Return results| S
+    U -.->|Wireless power| S
+    G[Ground stations] -->|Recharge drones| U
+    C[Simulation controller] -->|Assign and reassign jobs| U
+    C -->|Track battery health| S
+```
+
+Each tick moves the drones, drains sensor batteries, applies charging, then assigns and serves jobs. A drone at or below 25% battery returns to a station. New assignments require an available drone above 30% within 8,500 metres of the sensor.
+
+### What the scheduling upgrade changes
+
+| Decision | [Original benchmark](https://github.com/hareeeooom-afk/MU-TADO/tree/v0.1.0) | Scheduling experiment |
+| --- | --- | --- |
+| When does work arrive? | All jobs at startup | Random arrivals with 6–24 ticks to finish |
+| Who goes first? | Sensor order, up to six jobs per drone | Earliest deadline, then higher priority, then lower job ID |
+| Which drone serves it? | Highest weighted score | Weighted, nearest or seeded random selection |
+| What takes time? | One job at up to 95 MB per tick | One active job per drone. Upload at 10, 20 or 30 MB per tick, then compute at 20 CPU units per tick |
+| What if service stops? | Transfer queued work to an eligible peer or retry later | Save progress and return the job to dispatch if the drone charges or the upload link drops |
+
+<details>
+<summary><strong>Weighted score and a worked deadline example</strong></summary>
+
+The controller chooses the eligible drone with the highest score.
+
+```text
+score = 0.35 × (battery / 100)
+      + 0.45 × (rate / 95)
+      + 0.20 × (1 − distance / sensor radius)
+      + sensor health bonus
+```
+
+The health bonus is identical for all drones competing for one sensor. All benchmark drones have the same data rate, so only distance and battery affect their ranking. The experiment varies the rate by drone.
+
+A 40 MB job with 60 CPU units takes two upload ticks at 20 MB per tick, then three compute ticks. If it arrives at tick 12 and is due at tick 17, it can wait one tick and still finish on time.
+
+</details>
+
+**Model limits.** Ticks and battery units are abstract. Drones move along cyclic paths and relocate instantly to charging stations. Transfers between drones and result delivery have no modeled cost. CPU work adds time without a separate energy charge. The results describe a synthetic network and require field calibration before deployment.
+
+## Guides and source
+
+| Start here | What you’ll find |
 | --- | --- |
-| [Engine](mutado/engine.py) · [Scenario](mutado/scenario.py) | Devices, mobility, energy rules and seeded workload generation |
-| [Experiments](mutado/experiment.py) | Dispatch policies, deadlines, staged service and paired comparisons |
-| [CLI](mutado/__main__.py) · [Display](mutado/display.py) | Original benchmark, event logs and terminal map |
-| [Tests](tests/) · [CI](.github/workflows/tests.yml) | Reference checks, repeatability, deadline handling and CLI tests |
-| [Documentation](docs/) · [Archive](archive/) | Guides, measured outputs and six original prototypes |
+| [System guide · PDF](docs/system-guide.pdf) | Architecture, energy equations, utility scoring and the original benchmark |
+| [Upgrade guide · PDF](docs/upgrade-guide.pdf) | Arrival model, interrupted jobs, deadlines and policy comparisons |
+| [Scenario](mutado/scenario.py) · [Engine](mutado/engine.py) | Seeded placement, flight, sensor health and charging |
+| [Experiment runner](mutado/experiment.py) | Workload generation, dispatch rules, CPU service and metrics |
+| [Benchmark CLI](mutado/__main__.py) · [Terminal map](mutado/display.py) | Baseline execution, event logs and device telemetry |
+| [Tests](tests/) · [GitHub Actions](.github/workflows/tests.yml) · [Original prototypes](archive/) | Regression checks, supported Python versions and six early implementations |
 
-Run `python -m unittest -v` from the repository root. GitHub Actions runs the suite on Python 3.10, 3.12 and 3.14.
+Run `python -m unittest -v` from the repository root. GitHub Actions checks Python 3.10, 3.12 and 3.14.
+
+[Back to quick start ↑](#quick-start)
