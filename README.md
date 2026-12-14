@@ -1,5 +1,7 @@
 # MU-TADO · UAV task offloading for IoT networks
 
+[System guide (PDF)](docs/system-guide.pdf) · [Upgrade guide (PDF)](docs/upgrade-guide.pdf)
+
 How quickly can a fleet of moving drones clear a queue of sensor requests while managing limited battery power? This Python capstone simulates task assignment, data transfer, ground charging and wireless power delivery in discrete time.
 
 ## Compare scheduling policies
